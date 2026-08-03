@@ -1,8 +1,7 @@
 name: probe
 on:
   workflow_dispatch:
-permissions:
-  contents: read
+permissions: {}
 jobs:
   probe:
     runs-on: ubuntu-latest
