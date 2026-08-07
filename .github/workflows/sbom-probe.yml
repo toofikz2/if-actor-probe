@@ -1,0 +1,20 @@
+name: sbom-authz-probe
+on:
+  workflow_dispatch:
+    inputs:
+      sbom_uuid:
+        description: Owner-generated private SBOM job UUID
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run bounded cross-repository SBOM test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SBOM_UUID: ${{ inputs.sbom_uuid }}
+        run: bash sbom-probe.sh
